@@ -16,7 +16,10 @@
 * **Сохранение данных в локальную БД SQLite** (задачи не исчезают после перезапуска приложения).
 
 ## 📸 Скриншоты
-*(будут)*
+<img width="235" height="564" alt="image" src="https://github.com/user-attachments/assets/46ca8a56-3937-4591-aacb-cfa3e5154925" />
+<img width="238" height="543" alt="image" src="https://github.com/user-attachments/assets/94f7ef98-0a5e-40bc-a940-7bbe9b301b5e" />
+<img width="237" height="539" alt="image" src="https://github.com/user-attachments/assets/1d4fed5b-9f7e-40d2-a12c-fe06a7fef529" />
+
 
 ## 🚀 Как запустить
 1. Склонируйте репозиторий.
