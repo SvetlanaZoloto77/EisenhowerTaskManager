@@ -29,4 +29,8 @@
 ## ⚠️ Решенные проблемы в процессе разработки
 * Настроен атрибут `android:exported="true"` в `AndroidManifest.xml` (требование Android 12+).
 * Настроено наследование `MauiAppCompatActivity` и атрибуты `[Activity]` для корректной точки входа.
-* Настроен `<TargetFrameworks>net8.0-android</TargetFrameworks>` в `.csproj` для правильной сборки APK. 
+* Настроен `<TargetFrameworks>net8.0-android</TargetFrameworks>` в `.csproj` для правильной сборки APK.
+
+## 📬 Контакты
+**Email:** [sverchock-kungur@mail.ru](mailto:sverchock-kungur@mail.ru)
+**ВКонтакте:** [Написать мне] (https://vk.com/id192747624)
