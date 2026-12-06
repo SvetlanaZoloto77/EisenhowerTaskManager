@@ -32,5 +32,5 @@
 * Настроен `<TargetFrameworks>net8.0-android</TargetFrameworks>` в `.csproj` для правильной сборки APK.
 
 ## 📬 Контакты
-**Email:** [sverchock-kungur@mail.ru](mailto:sverchock-kungur@mail.ru)
-**ВКонтакте:** [Написать мне] (https://vk.com/id192747624)
+- **Email:** [sverchock-kungur@mail.ru](mailto:sverchock-kungur@mail.ru)
+- **ВКонтакте:** [Написать мне](https://vk.com/id192747624)
