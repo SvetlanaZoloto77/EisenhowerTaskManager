@@ -6,7 +6,7 @@
 * **Язык:** C#
 * **Фреймворк:** .NET MAUI (XAML для UI)
 * **База данных:** SQLite (библиотека `sqlite-net-pcl`)
-* **Среда разработки:** Visual Studio 2026, Android Emulator (Pixel 7, API 31)
+* **Среда разработки:** Visual Studio 2022, Android Emulator (Pixel 7, API 31)
 
 ## ✨ Функционал
 * Добавление задачи с названием и описанием.
@@ -20,6 +20,27 @@
 <img width="238" height="543" alt="image" src="https://github.com/user-attachments/assets/94f7ef98-0a5e-40bc-a940-7bbe9b301b5e" />
 <img width="237" height="539" alt="image" src="https://github.com/user-attachments/assets/1d4fed5b-9f7e-40d2-a12c-fe06a7fef529" />
 
+## 📊 Модель данных и бизнес-логика
+
+### Структура таблицы `Tasks` (SQLite)
+
+| Поле | Тип данных | Ограничения | Описание |
+| :--- | :--- | :--- | :--- |
+| `Id` | `INTEGER` | `PRIMARY KEY, AUTOINCREMENT` | Уникальный идентификатор задачи |
+| `Title` | `TEXT` | `NOT NULL` | Заголовок задачи |
+| `Description` | `TEXT` | `NULL` | Подробное описание задачи |
+| `IsUrgent` | `BOOLEAN` | `NOT NULL, DEFAULT 0` | Признак срочности |
+| `IsImportant` | `BOOLEAN` | `NOT NULL, DEFAULT 0` | Признак важности |
+| `CreatedAt` | `DATETIME` | `NOT NULL` | Дата и время создания записи |
+
+### Правила распределения по квадрантам (Decision Table)
+
+| Срочно (`IsUrgent`) | Важно (`IsImportant`) | Целевой квадрант | Рекомендуемое действие |
+| :---: | :---: | :--- | :--- |
+| `true` | `true` | **Квадрант I:** Важно и срочно | Выполнить немедленно |
+| `false` | `true` | **Квадрант II:** Важно, но не срочно | Запланировать в календарь |
+| `true` | `false` | **Квадрант III:** Срочно, но не важно | Делегировать |
+| `false` | `false` | **Квадрант IV:** Не срочно и не важно | Исключить / отложить |
 
 ## 🚀 Как запустить
 1. Склонируйте репозиторий.
