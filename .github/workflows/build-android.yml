@@ -9,33 +9,36 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    # 1. Скачиваем код репозитория
     - name: Checkout repository
       uses: actions/checkout@v4
 
-    # 2. Устанавливаем .NET SDK 8.0
     - name: Setup .NET SDK
       uses: actions/setup-dotnet@v4
       with:
         dotnet-version: '8.0.x'
 
-    # 3. Устанавливаем MAUI Workload
     - name: Install MAUI Android Workload
       run: dotnet workload install maui-android --skip-manifest-update
 
-    # 4. Восстанавливаем зависимости
+    # ГЛАВНЫЙ ТРЮК: Мы ищем файл .csproj во всех папках и сохраняем путь в переменную
+    - name: Find project file
+      id: find_project
+      run: |
+        PROJECT_PATH=$(find . -name "EisenhowerTaskManager.csproj" | head -n 1)
+        echo "Найден проект: $PROJECT_PATH"
+        echo "PROJECT_PATH=$PROJECT_PATH" >> $GITHUB_ENV
+
+    # Теперь мы используем найденный путь для restore
     - name: Restore dependencies
-      working-directory: "Менеджер задач Эйзенхауэра"
-      run: dotnet restore -f net8.0-android
+      run: dotnet restore "${{ env.PROJECT_PATH }}" -f net8.0-android
 
-    # 5. Собираем APK
+    # И для сборки
     - name: Build APK
-      working-directory: "Менеджер задач Эйзенхауэра"
-      run: dotnet publish -f net8.0-android -c Release -p:AndroidPackageFormat=apk --no-restore
+      run: dotnet publish "${{ env.PROJECT_PATH }}" -f net8.0-android -c Release -p:AndroidPackageFormat=apk --no-restore
 
-    # 6. Загружаем готовый APK
+    # Загружаем APK (ищем его там, где он появится)
     - name: Upload APK
       uses: actions/upload-artifact@v4
       with:
         name: EisenhowerTaskManager-APK
-        path: "Менеджер задач Эйзенхауэра/bin/Release/net8.0-android/publish/*.apk"
+        path: "**/bin/Release/net8.0-android/publish/*.apk"
