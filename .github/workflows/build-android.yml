@@ -23,14 +23,16 @@ jobs:
     - name: Install MAUI Android Workload
       run: dotnet workload install maui-android --skip-manifest-update
 
-    # 4. Восстанавливаем зависимости (с указанием пути и кавычками)
+    # 4. Восстанавливаем зависимости
     - name: Restore dependencies
-      run: dotnet restore "Менеджер задач Эйзенхауэра/EisenhowerTaskManager.csproj" -f net8.0-android
+      working-directory: "Менеджер задач Эйзенхауэра"
+      run: dotnet restore -f net8.0-android
 
-    # 5. Собираем APK (с указанием пути)
+    # 5. Собираем APK
     - name: Build APK
-      run: dotnet publish "Менеджер задач Эйзенхауэра/EisenhowerTaskManager.csproj" -f net8.0-android -c Release -p:AndroidPackageFormat=apk --no-restore
-
+      working-directory: "Менеджер задач Эйзенхауэра"
+      run: dotnet publish -f net8.0-android -c Release -p:AndroidPackageFormat=apk --no-restore
+      
     # 6. Загружаем готовый APK в артефакты
     - name: Upload APK
       uses: actions/upload-artifact@v4
