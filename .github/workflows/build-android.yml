@@ -9,31 +9,31 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    # 1. Скачиваем код из репозитория
+    # 1. Скачиваем код репозитория
     - name: Checkout repository
       uses: actions/checkout@v4
 
-    # 2. Устанавливаем .NET SDK
+    # 2. Устанавливаем .NET SDK 8.0
     - name: Setup .NET SDK
       uses: actions/setup-dotnet@v4
       with:
         dotnet-version: '8.0.x'
 
-    # 3. ГЛАВНЫЙ ШАГ: Устанавливаем MAUI Workload для Android
+    # 3. Устанавливаем MAUI Workload
     - name: Install MAUI Android Workload
       run: dotnet workload install maui-android --skip-manifest-update
 
-    # 4. Восстанавливаем зависимости ТОЛЬКО для Android
+    # 4. Восстанавливаем зависимости (с указанием пути и кавычками)
     - name: Restore dependencies
       run: dotnet restore "Менеджер задач Эйзенхауэра/EisenhowerTaskManager.csproj" -f net8.0-android
 
-    # 5. Собираем APK в Release-режиме
+    # 5. Собираем APK (с указанием пути)
     - name: Build APK
       run: dotnet publish "Менеджер задач Эйзенхауэра/EisenhowerTaskManager.csproj" -f net8.0-android -c Release -p:AndroidPackageFormat=apk --no-restore
 
-    # 6. Загружаем готовый APK
+    # 6. Загружаем готовый APK в артефакты
     - name: Upload APK
       uses: actions/upload-artifact@v4
       with:
         name: EisenhowerTaskManager-APK
-        path: bin/Release/net8.0-android/publish/*.apk
+        path: "Менеджер задач Эйзенхауэра/bin/Release/net8.0-android/publish/*.apk"
