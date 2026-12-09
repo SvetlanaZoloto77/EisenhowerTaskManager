@@ -25,11 +25,11 @@ jobs:
 
     # 4. Восстанавливаем зависимости ТОЛЬКО для Android
     - name: Restore dependencies
-      run: dotnet restore -f net8.0-android
+      run: dotnet restore "Менеджер задач Эйзенхауэра/EisenhowerTaskManager.csproj" -f net8.0-android
 
     # 5. Собираем APK в Release-режиме
     - name: Build APK
-      run: dotnet publish -f net8.0-android -c Release -p:AndroidPackageFormat=apk --no-restore
+      run: dotnet publish "Менеджер задач Эйзенхауэра/EisenhowerTaskManager.csproj" -f net8.0-android -c Release -p:AndroidPackageFormat=apk --no-restore
 
     # 6. Загружаем готовый APK
     - name: Upload APK
