@@ -3,19 +3,44 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="EisenhowerTaskManager.MainPage">
 
-    <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="10">
-            <Label Text="Менеджер задач (Матрица Эйзенхауэра)" 
-               FontSize="22" HorizontalOptions="Center" />
+    <!-- Цвета темы, переключаются из кода (см. ApplyTheme) -->
+    <ContentPage.Resources>
+        <Color x:Key="PageBackground">White</Color>
+        <Color x:Key="PageText">#212121</Color>
+        <Color x:Key="CardBackground">#F3F3F6</Color>
+        <Color x:Key="SecondaryText">#919191</Color>
+    </ContentPage.Resources>
 
-            <Entry x:Name="EntryName" Placeholder="Название задачи" />
-            <Entry x:Name="EntryDesc" Placeholder="Описание (необязательно)" />
+    <ScrollView BackgroundColor="{DynamicResource PageBackground}">
+        <VerticalStackLayout Padding="20" Spacing="10">
+          <Grid ColumnDefinitions="*,Auto">
+            <Label Text="Менеджер задач"
+                   FontSize="22"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   TextColor="{DynamicResource PageText}" />
+
+            <!-- Кнопка смены темы: тёмная <-> светлая -->
+            <Button x:Name="ThemeToggleButton"
+                    Grid.Column="1"
+                    HorizontalOptions="End"
+                    VerticalOptions="Center"
+                    Clicked="OnToggleThemeClicked"
+                    Padding="10,4" />
+            </Grid>
+
+            <Entry x:Name="EntryName" Placeholder="Название задачи" 
+                    TextColor="{DynamicResource PageText}"
+                    PlaceholderColor="{DynamicResource SecondaryText}" />
+            <Entry x:Name="EntryDesc" Placeholder="Описание (необязательно)" 
+                    TextColor="{DynamicResource PageText}"
+                    PlaceholderColor="{DynamicResource SecondaryText}" />
 
             <HorizontalStackLayout Spacing="20">
-                <CheckBox x:Name="CheckUrgent" />
-                <Label Text="Срочно" VerticalOptions="Center" />
-                <CheckBox x:Name="CheckImportant" />
-                <Label Text="Важно" VerticalOptions="Center" />
+                <CheckBox x:Name="CheckUrgent" Color="{DynamicResource PageText}" />
+                <Label Text="Срочно" VerticalOptions="Center" TextColor="{DynamicResource PageText}" />
+                <CheckBox x:Name="CheckImportant" Color="{DynamicResource PageText}" />
+                <Label Text="Важно" VerticalOptions="Center" TextColor="{DynamicResource PageText}" />
             </HorizontalStackLayout>
 
             <Button Text="Добавить задачу" Clicked="OnAddTaskClicked" />
@@ -25,13 +50,17 @@
             <CollectionView x:Name="TasksCollectionView" HeightRequest="400">
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
-                        <Frame Margin="0,5" Padding="10">
+                        <Frame Margin="0,5" Padding="10"
+                               BackgroundColor="{DynamicResource CardBackground}"
+                               BorderColor="{DynamicResource SecondaryText}">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <Label Text="{Binding DisplayText}" VerticalOptions="Center" />
+                                <Label Text="{Binding DisplayText}"
+                                        VerticalOptions="Center"
+                                        TextColor="{DynamicResource PageText}" />
                                 <Button Grid.Column="1" Text="Удалить" 
                                     Clicked="OnDeleteTaskClicked" 
                                     CommandParameter="{Binding .}" />
