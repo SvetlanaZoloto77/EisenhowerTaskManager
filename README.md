@@ -22,6 +22,13 @@
 
 ## 📊 Модель данных и бизнес-логика
 
+## 10.12.2026
+### Новые возможности (Features)
+- Добавлена кнопка смены темы оформления 
+по пожеланию тестировщиков.
+<img width="359" height="807" alt="10 202855" src="https://github.com/user-attachments/assets/05d750fd-7447-44e5-a712-0bcb63939981" />
+<img width="356" height="799" alt="02803" src="https://github.com/user-attachments/assets/e0a35c56-7bca-42f2-aa6f-559483607d52" />
+
 ### Структура таблицы `Tasks` (SQLite)
 
 | Поле | Тип данных | Ограничения | Описание |
